@@ -607,3 +607,10 @@ table.dist tr:last-child th, table.dist tr:last-child td { border-bottom: none; 
   .price-table { grid-template-columns: 1fr; }
 }
 @media (max-width: 40em) { .related { grid-template-columns: 1fr; } .cta-band { padding: var(--s-5) var(--s-4); } }
+
+/* Numéro affiché sur ordinateur */
+.num-pop { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 80; width: min(22rem, calc(100vw - 2rem)); display: grid; justify-items: center; gap: var(--s-3); padding: var(--s-6) var(--s-5) var(--s-5); background: var(--surface-2); border: 1px solid var(--gold); border-radius: var(--radius); box-shadow: 0 24px 60px -20px rgba(0,0,0,.9); text-align: center; }
+.num-pop[hidden] { display: none; }
+.num-pop p { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.num-pop strong { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: var(--gold-light); white-space: nowrap; }
+.num-close { position: absolute; top: 0.25rem; right: 0.25rem; width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 50%; color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }

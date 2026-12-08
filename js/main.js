@@ -21,7 +21,6 @@ const T = {
     waHello: "Bonjour, je souhaite réserver un trajet avec SLN Transport Privé.",
     menuOpen: "Ouvrir le menu", menuClose: "Fermer le menu",
     noResult: "Aucune adresse trouvée. Essayez avec la ville.", searching: "Recherche…",
-    labelFrom: "Lieu de départ", labelPickup: "Lieu de prise en charge",
     errFrom: "Indiquez le lieu de départ.", errTo: "Indiquez la destination.",
     errDate: "Choisissez la date et l'heure.", errDate2: "Choisissez la date et l'heure du retour.",
     errPast: "Choisissez une heure de départ au moins 30 minutes après maintenant.",
@@ -30,16 +29,15 @@ const T = {
     mClient: "Client", mName: "Nom", mPhone: "Téléphone", mEmail: "E-mail", mSubject: "Demande de devis",
     sending: "Envoi…", send: "Envoyer ma demande", sendQuote: "Envoyer ma demande de devis",
     errSend: "L'envoi n'a pas abouti. Réessayez, ou contactez-nous par WhatsApp ou téléphone.",
-    hoursDispo: (h) => `Mise à disposition : ${h} h`, pax: (n) => `${n} passager${n > 1 ? "s" : ""}`,
+    pax: (n) => `${n} passager${n > 1 ? "s" : ""}`,
     lblType: "Type de trajet", lblFrom: "Départ", lblTo: "Destination", lblWhen: "Date et heure", lblBack: "Retour",
     lblPax: "Passagers", lblRef: "N° de vol ou de train", lblLang: "Langue du site",
-    sumOn: (d, t) => `${d} à ${t}`, tOne: "Aller simple", tReturn: "Aller-retour", tDispo: "Mise à disposition",
+    sumOn: (d, t) => `${d} à ${t}`, tOne: "Aller simple", tReturn: "Aller-retour",
   },
   en: {
     waHello: "Hello, I would like to book a ride with SLN Transport Privé.",
     menuOpen: "Open menu", menuClose: "Close menu",
     noResult: "No address found. Try adding the city.", searching: "Searching…",
-    labelFrom: "Pick-up location", labelPickup: "Pick-up location",
     errFrom: "Please enter a pick-up location.", errTo: "Please enter a destination.",
     errDate: "Please choose a date and time.", errDate2: "Please choose the return date and time.",
     errPast: "Please choose a pick-up time at least 30 minutes from now.",
@@ -48,14 +46,13 @@ const T = {
     mClient: "Client", mName: "Name", mPhone: "Phone", mEmail: "Email", mSubject: "Quote request",
     sending: "Sending…", send: "Send my request", sendQuote: "Send my quote request",
     errSend: "Your request could not be sent. Please try again, or contact us on WhatsApp or by phone.",
-    hoursDispo: (h) => `Chauffeur by the hour: ${h} h`, pax: (n) => `${n} passenger${n > 1 ? "s" : ""}`,
+    pax: (n) => `${n} passenger${n > 1 ? "s" : ""}`,
     sumOn: (d, t) => `${d} at ${t}`,
   },
   es: {
     waHello: "Hola, quisiera reservar un trayecto con SLN Transport Privé.",
     menuOpen: "Abrir el menú", menuClose: "Cerrar el menú",
     noResult: "No se encontró ninguna dirección. Pruebe a añadir la ciudad.", searching: "Buscando…",
-    labelFrom: "Lugar de recogida", labelPickup: "Lugar de recogida",
     errFrom: "Indique el lugar de recogida.", errTo: "Indique el destino.",
     errDate: "Elija la fecha y la hora.", errDate2: "Elija la fecha y la hora de vuelta.",
     errPast: "Elija una hora de recogida al menos 30 minutos después de ahora.",
@@ -64,7 +61,7 @@ const T = {
     mClient: "Cliente", mName: "Nombre", mPhone: "Teléfono", mEmail: "Correo", mSubject: "Solicitud de presupuesto",
     sending: "Enviando…", send: "Enviar mi solicitud", sendQuote: "Enviar mi solicitud de presupuesto",
     errSend: "No se pudo enviar. Inténtelo de nuevo o contáctenos por WhatsApp o teléfono.",
-    hoursDispo: (h) => `Chófer por horas: ${h} h`, pax: (n) => `${n} pasajero${n > 1 ? "s" : ""}`,
+    pax: (n) => `${n} pasajero${n > 1 ? "s" : ""}`,
     sumOn: (d, t) => `${d} a las ${t}`,
   },
 }[LANG];
@@ -72,7 +69,7 @@ const T = {
 const FR = {
   lblType: "Type de trajet", lblFrom: "Départ", lblTo: "Destination", lblWhen: "Date et heure", lblBack: "Retour",
   lblPax: "Passagers", lblRef: "N° de vol ou de train", lblLang: "Langue du site",
-  tOne: "Aller simple", tReturn: "Aller-retour", tDispo: "Mise à disposition",
+  tOne: "Aller simple", tReturn: "Aller-retour",
 };
 const LANG_NAME = { fr: "Français", en: "Anglais", es: "Espagnol" }[LANG];
 
@@ -107,9 +104,53 @@ $$(".js-tel").forEach((a) => (a.href = `tel:${CONFIG.phone}`));
 $$(".js-tel-label").forEach((s) => (s.textContent = CONFIG.phoneLabel));
 $$(".js-sms").forEach((a) => (a.href = `sms:${CONFIG.phone}`));
 $$(".js-wa").forEach((a) => (a.href = waLink(T.waHello)));
-$$(".js-mail").forEach((a) => (a.href = `mailto:${CONFIG.email}`));
 $$(".js-mail-label").forEach((s) => (s.textContent = CONFIG.email));
 $("#year").textContent = new Date().getFullYear();
+
+/* « Nous écrire » : mène au formulaire de contact et place le curseur dans le premier champ */
+$$(".js-toform").forEach((a) => a.addEventListener("click", () => {
+  if ($("#c-name")) setTimeout(() => $("#c-name").focus({ preventScroll: true }), 600);
+}));
+
+/* ---------- Téléphone sur ordinateur ----------
+   Sur un PC, un lien tel: ouvre une fenêtre « choisir une application ».
+   On affiche donc le numéro, avec un bouton pour le copier. Sur mobile, l'appel reste direct. */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const P = {
+    fr: { title: "Appelez ou envoyez un SMS au", copy: "Copier le numéro", done: "Numéro copié", close: "Fermer" },
+    en: { title: "Call or text us on", copy: "Copy number", done: "Number copied", close: "Close" },
+    es: { title: "Llame o envíe un SMS al", copy: "Copiar el número", done: "Número copiado", close: "Cerrar" },
+  }[LANG];
+  let pop, opener;
+  const closePop = () => { pop.hidden = true; opener?.focus(); };
+  const buildPop = () => {
+    pop = document.createElement("div");
+    pop.className = "num-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-labelledby", "num-pop-title");
+    pop.innerHTML = `<p id="num-pop-title">${P.title}</p><strong>${CONFIG.phoneLabel}</strong>
+      <button type="button" class="btn btn-gold btn-sm" data-copy>${P.copy}</button>
+      <button type="button" class="num-close" aria-label="${P.close}">×</button>`;
+    document.body.append(pop);
+    $(".num-close", pop).addEventListener("click", closePop);
+    $("[data-copy]", pop).addEventListener("click", async (ev) => {
+      const b = ev.currentTarget;
+      try { await navigator.clipboard.writeText(CONFIG.phoneLabel); b.textContent = P.done; }
+      catch { getSelection().selectAllChildren($("strong", pop)); }
+    });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !pop.hidden) closePop(); });
+  };
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="tel:"], a[href^="sms:"]');
+    if (!link) return;
+    e.preventDefault();
+    opener = link;
+    if (!pop) buildPop();
+    $("[data-copy]", pop).textContent = P.copy;
+    pop.hidden = false;
+    $("[data-copy]", pop).focus();
+  });
+}
 
 /* ---------- En-tête & menu mobile ---------- */
 const header = $(".site-header");
@@ -321,7 +362,6 @@ if ($(".booking")) {
     });
     $$("[data-show]", form).forEach((el) => (el.hidden = el.dataset.show !== m));
     $$("[data-hide]", form).forEach((el) => (el.hidden = el.dataset.hide === m));
-    $("label[for='from']").textContent = m === "dispo" ? T.labelPickup : T.labelFrom;
     if (m === "retour" && !$("#date2").value) $("#date2").value = $("#date").value;
     hideResult();
   }
@@ -368,26 +408,21 @@ if ($(".booking")) {
     }
   }
   ["date", "time", "date2", "time2"].forEach((id) => $("#" + id).addEventListener("change", () => { liveTimingCheck(); openResult(false); }));
-  ["#hours", "#pax", "#ref"].forEach((s) => $(s).addEventListener("change", () => openResult(false)));
+  ["#pax", "#ref"].forEach((s) => $(s).addEventListener("change", () => openResult(false)));
   [fromF, toF].forEach((f) => f.input.addEventListener("input", () => openResult(false)));
 
   const dateTxt = (v) => (v ? new Date(v + "T12:00").toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" }) : "");
   const tripLines = () => {
-    const lines = [];
-    if (mode === "dispo") {
-      lines.push(`${FR.lblType} : ${FR.tDispo} (${$("#hours").value} h)`, `${FR.lblFrom} : ${fromF.input.value.trim()}`);
-    } else {
-      lines.push(`${FR.lblType} : ${mode === "retour" ? FR.tReturn : FR.tOne}`, `${FR.lblFrom} : ${fromF.input.value.trim()}`, `${FR.lblTo} : ${toF.input.value.trim()}`);
-    }
+    const lines = [`${FR.lblType} : ${mode === "retour" ? FR.tReturn : FR.tOne}`, `${FR.lblFrom} : ${fromF.input.value.trim()}`, `${FR.lblTo} : ${toF.input.value.trim()}`];
     lines.push(`${FR.lblWhen} : ${$("#date").value} ${$("#time").value}`);
     if (mode === "retour") lines.push(`${FR.lblBack} : ${$("#date2").value} ${$("#time2").value}`);
     lines.push(`${FR.lblPax} : ${$("#pax").value}`);
-    if ($("#ref").value.trim() && mode !== "dispo") lines.push(`${FR.lblRef} : ${$("#ref").value.trim()}`);
+    if ($("#ref").value.trim()) lines.push(`${FR.lblRef} : ${$("#ref").value.trim()}`);
     return lines;
   };
   const shortRoute = () => {
     const f = fromF.input.value.trim().split(",")[0], t = toF.input.value.trim().split(",")[0];
-    return mode === "dispo" ? `${f} · ${T.hoursDispo(+$("#hours").value)}` : `${f} → ${t}`;
+    return `${f} → ${t}`;
   };
 
   /* Étape 1 → 2 */
@@ -395,7 +430,7 @@ if ($(".booking")) {
     errBox.hidden = true;
     $$("[aria-invalid]", form).forEach((el) => { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); });
     if (!fromF.input.value.trim()) return showError(T.errFrom, fromF.input);
-    if (mode !== "dispo" && !toF.input.value.trim()) return showError(T.errTo, toF.input);
+    if (!toF.input.value.trim()) return showError(T.errTo, toF.input);
     if (!$("#date").value || !$("#time").value) return showError(T.errDate, $("#date"));
     if (mode === "retour" && (!$("#date2").value || !$("#time2").value)) return showError(T.errDate2, $("#date2"));
     const problem = timingProblem();

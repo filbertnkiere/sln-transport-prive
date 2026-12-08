@@ -27,7 +27,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=06cd7884">
+<link rel="stylesheet" href="../css/style.css?v=aa97085f">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -37,7 +37,7 @@
    "@id": "https://slnchauffeurprive.com/#business",
    "name": "SLN Transport Privé",
    "legalName": "SLN Transport Privé SAS",
-   "description": "Chauffeur privé VTC à Montpellier, disponible 24h/24 : transferts aéroport et gares, déplacements professionnels, événements, mise à disposition et longues distances en Tesla Model Y 2026 100 % électrique.",
+   "description": "Chauffeur privé VTC à Montpellier, disponible 24h/24 : transferts gares et aéroports, déplacements professionnels, événements, mise à disposition et longues distances en Tesla Model Y 2026 100 % électrique.",
    "url": "https://slnchauffeurprive.com/",
    "telephone": "+33674760316",
    "image": "https://slnchauffeurprive.com/img/og-image.jpg",
@@ -309,7 +309,7 @@
       <h1 id="page-title">Un chauffeur <em class="gold">à votre disposition</em></h1>
       <p class="hero-lead">Pour plusieurs heures ou toute la journée, le chauffeur reste à vos côtés : rendez-vous enchaînés, visites, shopping, soirées. Vous ne vous occupez de rien.</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="#reserver">Demander un devis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-gold" href="../#contact">Demander un devis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-outline js-tel" href="tel:+33674760316"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>+33 6 74 76 03 16</a>
       </div>
       <ul class="hero-proof" aria-label="Engagements">
@@ -322,97 +322,12 @@
   </div>
 </section>
 
-<section class="section section-tight" id="estimer" aria-label="Demander un devis">
-  <!-- Module de demande de devis -->
-  <div class="container booking-wrap" id="reserver">
-    <div class="booking">
-      <div class="booking-tabs" role="tablist" aria-label="Type de trajet">
-        <button role="tab" type="button" id="tab-simple" aria-selected="true" aria-controls="booking-tabpanel" data-mode="simple">Aller simple</button>
-        <button role="tab" type="button" id="tab-retour" aria-selected="false" aria-controls="booking-tabpanel" data-mode="retour" tabindex="-1">Aller-retour</button>
-        <button role="tab" type="button" id="tab-dispo" aria-selected="false" aria-controls="booking-tabpanel" data-mode="dispo" tabindex="-1">À l'heure</button>
-      </div>
 
-      <div id="booking-tabpanel" role="tabpanel" aria-labelledby="tab-simple">
-      <form class="booking-panel" id="booking-form" novalidate>
-        <div class="b-grid">
-          <div class="field field-addr">
-            <label for="from">Lieu de départ</label>
-            <div class="combo">
-              <svg class="ic field-ic" aria-hidden="true"><use href="#i-pin"/></svg>
-              <input id="from" name="from" type="text" autocomplete="off" placeholder="Adresse, hôtel, gare, aéroport…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list" required>
-              <ul class="combo-list" id="from-list" role="listbox" aria-label="Suggestions de départ"></ul>
-            </div>
-          </div>
-
-          <button type="button" class="swap" id="swap" aria-label="Inverser départ et destination"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>
-
-          <div class="field field-addr" data-hide="dispo">
-            <label for="to">Destination</label>
-            <div class="combo">
-              <svg class="ic field-ic" aria-hidden="true"><use href="#i-flag"/></svg>
-              <input id="to" name="to" type="text" autocomplete="off" placeholder="Adresse, ville, hôtel…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list" required>
-              <ul class="combo-list" id="to-list" role="listbox" aria-label="Suggestions de destination"></ul>
-            </div>
-          </div>
-
-          <div class="field field-hours" data-show="dispo" hidden>
-            <label for="hours">Durée</label>
-            <select id="hours" name="hours"><option value="2">2 heures</option><option value="3">3 heures</option><option value="4">Demi-journée (4 h)</option><option value="6">6 heures</option><option value="8">Journée (8 h)</option></select>
-          </div>
-
-          <div class="field field-date"><label for="date">Date</label><input id="date" name="date" type="date" required></div>
-          <div class="field field-time"><label for="time">Heure</label><input id="time" name="time" type="time" step="300" required></div>
-
-          <div class="field field-date" data-show="retour" hidden><label for="date2">Date retour</label><input id="date2" name="date2" type="date"></div>
-          <div class="field field-time" data-show="retour" hidden><label for="time2">Heure retour</label><input id="time2" name="time2" type="time" step="300"></div>
-
-          <div class="field field-pax"><label for="pax">Passagers</label><select id="pax" name="pax"><option value="1">1 passager</option><option value="2">2 passagers</option><option value="3">3 passagers</option><option value="4">4 passagers</option></select></div>
-
-          <div class="field field-ref" data-hide="dispo"><label for="ref">N° de vol ou de train <span class="opt">(facultatif)</span></label><input id="ref" name="ref" type="text" autocomplete="off" maxlength="20" placeholder="AF1234, TGV 6xxx"></div>
-
-          <button type="submit" class="btn btn-gold b-submit" id="estimate-btn"><span>Demander un devis</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </div>
-
-        <p class="b-error" id="b-error" role="alert" hidden></p>
-        <p class="sr-only" id="b-live" role="status" aria-live="polite"></p>
-
-        <div class="b-result" id="b-result">
-          <div class="b-result-inner">
-            <p class="r-label">Votre demande de devis</p>
-            <p class="r-route" id="r-route"></p>
-            <p class="r-intro">Dernière étape : vos coordonnées pour recevoir votre devis.</p>
-            <div class="r-fields">
-              <div class="field"><label for="r-name">Nom et prénom</label><input id="r-name" name="name" type="text" autocomplete="name" required></div>
-              <div class="field"><label for="r-phone">Téléphone</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" required></div>
-              <div class="field"><label for="r-email">E-mail <span class="opt">(facultatif)</span></label><input id="r-email" name="email" type="email" autocomplete="email"></div>
-              <div class="field"><label for="r-company">Société <span class="opt">(facultatif)</span></label><input id="r-company" name="company" type="text" autocomplete="organization"></div>
-            </div>
-            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="r-actions">
-              <button type="submit" class="btn btn-gold" id="r-submit"><span>Envoyer ma demande de devis</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <a class="btn btn-outline js-tel" href="tel:+33674760316"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
-            </div>
-            <p class="r-note">Devis gratuit et sans engagement. Le chauffeur vous répond personnellement pour confirmer la course et son prix.</p>
-          </div>
-        </div>
-
-        <div class="b-success" id="b-success" role="status" tabindex="-1" hidden>
-          <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>
-          <h3>Demande envoyée</h3>
-          <p>Merci, votre demande a bien été reçue. Le chauffeur vous recontacte personnellement, par téléphone ou par message, pour vous envoyer votre devis.</p>
-          <p class="f-success-alt">Pressé ? <a class="js-wa" href="#" target="_blank" rel="noopener">Écrivez sur WhatsApp</a> ou <a class="js-tel" href="tel:+33674760316">appelez directement</a>.</p>
-          <button type="button" class="btn btn-outline" id="b-again">Faire une autre demande</button>
-        </div>
-      </form>
-      </div>
-    </div>
-  </div>
-</section>
 
 <div class="container prose">
 <section class="prose-block reveal"><h2>Les formules</h2><div class="price-table"><div><span>À l'heure</span><strong>2 h min.</strong><p>Sur devis</p></div><div><span>Demi-journée</span><strong>4 h</strong><p>Sur devis</p></div><div><span>Journée</span><strong>8 h</strong><p>Sur devis</p></div></div><p class="small">Chaque mise à disposition fait l'objet d'un devis personnalisé, confirmé avant la course.</p></section>
 <section class="prose-block reveal"><h2>Pour qui ?</h2><ul class="ticks"><li><strong>Professionnels</strong> : plusieurs rendez-vous dans la journée, visites de sites, accueil d'une délégation.</li><li><strong>Particuliers</strong> : journée shopping, visite de la région, soirée au restaurant puis au spectacle.</li><li><strong>Événements</strong> : mariage, cérémonie, anniversaire. Voir aussi <a href="../chauffeur-mariage-evenement-montpellier/">chauffeur pour événements</a>.</li></ul></section>
-<section class="prose-block reveal"><h2>Comment ça marche</h2><p>Indiquez l'adresse de prise en charge, l'heure de début et la durée souhaitée. Le chauffeur vous attend entre chaque étape : pas besoin de rappeler un VTC ni de chercher une place de stationnement.</p></section>
+<section class="prose-block reveal"><h2>Comment ça marche</h2><p>Dans le <a href="../#contact">formulaire de contact</a>, indiquez l'adresse de prise en charge, l'heure de début et la durée souhaitée. Le chauffeur vous attend entre chaque étape : pas besoin de rappeler un VTC ni de chercher une place de stationnement.</p></section>
 </div>
 
 <section class="section section-alt" aria-labelledby="faq-title">
@@ -429,7 +344,7 @@
 <section class="section" aria-labelledby="related-title">
   <div class="container">
     <header class="section-head reveal"><p class="eyebrow">Nos autres services</p><h2 id="related-title">Un chauffeur pour chaque déplacement</h2></header>
-    <div class="related reveal"><a class="related-card" href="../vtc-aeroport-gare-montpellier/"><span>Aéroport & gares</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="related-card" href="../chauffeur-prive-entreprise-montpellier/"><span>Entreprises</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="related-card" href="../chauffeur-mariage-evenement-montpellier/"><span>Événements</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="related-card" href="../vtc-longue-distance-montpellier/"><span>Longues distances</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="related reveal"><a class="related-card" href="../vtc-aeroport-gare-montpellier/"><span>Gares & aéroports</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="related-card" href="../chauffeur-prive-entreprise-montpellier/"><span>Entreprises</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="related-card" href="../chauffeur-mariage-evenement-montpellier/"><span>Événements</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="related-card" href="../vtc-longue-distance-montpellier/"><span>Longues distances</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -441,24 +356,24 @@
     <p class="closing-brand">SLN Transport Privé</p>
     <h2 id="closing-title"><em class="gold">Votre trajet, notre engagement.</em></h2>
     <p class="closing-sub">Chauffeur privé VTC à Montpellier et dans toute la région.</p>
-    <a class="btn btn-gold" href="../#reserver">Demander un devis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn-gold" href="../#contact">Demander un devis <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="foot-brand">
       <a href="../" class="brand"><span class="brand-mark">SLN</span><span class="brand-sub">Transport Privé</span></a>
-      <p>Chauffeur privé VTC à Montpellier, 24h/24. Aéroport, gares, entreprises, événements et longues distances.</p>
+      <p>Chauffeur privé VTC à Montpellier, 24h/24. Aéroports, gares, entreprises, événements et longues distances.</p>
     </div>
     <nav aria-label="Services">
       <p class="foot-title">Services</p>
-      <a href="../vtc-aeroport-gare-montpellier/">Aéroport & gares</a><a href="../chauffeur-prive-entreprise-montpellier/">Entreprises</a><a href="../chauffeur-mariage-evenement-montpellier/">Événements</a><a href="../chauffeur-mise-a-disposition-montpellier/">Mise à disposition</a><a href="../vtc-longue-distance-montpellier/">Longues distances</a>
+      <a href="../vtc-aeroport-gare-montpellier/">Gares & aéroports</a><a href="../chauffeur-prive-entreprise-montpellier/">Entreprises</a><a href="../chauffeur-mariage-evenement-montpellier/">Événements</a><a href="../chauffeur-mise-a-disposition-montpellier/">Mise à disposition</a><a href="../vtc-longue-distance-montpellier/">Longues distances</a>
     </nav>
     <div class="foot-contact">
       <p class="foot-title">Contact</p>
       <a class="js-tel" href="tel:+33674760316"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="js-tel-label">+33 6 74 76 03 16</span></a>
       <a class="js-wa" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
-      <a class="js-mail" href="mailto:slntransportprive@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="js-mail-label">slntransportprive@gmail.com</span></a>
+      <a class="js-toform" href="../#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="js-mail-label">slntransportprive@gmail.com</span></a>
       <p class="foot-place"><svg class="ic" aria-hidden="true"><use href="#i-mappin"/></svg>Montpellier · Hérault · France</p>
     </div>
     <div class="foot-pay">
@@ -478,9 +393,9 @@
 <aside class="side-contact" aria-label="Contact rapide">
   <a class="js-tel" href="tel:+33674760316" aria-label="Appeler" data-tip="Appeler"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
   <a class="js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a>
-  <a class="js-mail" href="mailto:slntransportprive@gmail.com" aria-label="Envoyer un e-mail" data-tip="Envoyer un e-mail"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
+  <a class="js-toform" href="../#contact" aria-label="Nous écrire" data-tip="Nous écrire"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
 </aside>
 
-<script src="../js/main.js?v=f7d67b22" defer></script>
+<script src="../js/main.js?v=73b99a46" defer></script>
 </body>
 </html>

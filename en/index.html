@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://data.geopf.fr https://photon.komoot.io https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Private Chauffeur Montpellier, 24/7 | SLN Transport Privé</title>
-<meta name="description" content="Private chauffeur in Montpellier, France, 24/7: airport, train stations, business travel, events and long distance by Tesla. Request your quote online.">
+<meta name="description" content="Private chauffeur in Montpellier, France, 24/7: airports, train stations, business travel, events and long distance by Tesla. Request your quote online.">
 <meta name="theme-color" content="#0A0A0B">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://slnchauffeurprive.com/en/">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="SLN Transport Privé">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Private Chauffeur Montpellier, 24/7 | SLN Transport Privé">
-<meta property="og:description" content="Private chauffeur in Montpellier, France, 24/7: airport, train stations, business travel, events and long distance by Tesla. Request your quote online.">
+<meta property="og:description" content="Private chauffeur in Montpellier, France, 24/7: airports, train stations, business travel, events and long distance by Tesla. Request your quote online.">
 <meta property="og:url" content="https://slnchauffeurprive.com/en/">
 <meta property="og:image" content="https://slnchauffeurprive.com/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=06cd7884">
+<link rel="stylesheet" href="../css/style.css?v=aa97085f">
 <link rel="preload" as="image" href="../img/hero-mobile.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="../img/hero.webp" media="(min-width: 901px)">
 <script type="application/ld+json">
@@ -57,7 +57,7 @@
    "@id": "https://slnchauffeurprive.com/#business",
    "name": "SLN Transport Privé",
    "legalName": "SLN Transport Privé SAS",
-   "description": "Chauffeur privé VTC à Montpellier, disponible 24h/24 : transferts aéroport et gares, déplacements professionnels, événements, mise à disposition et longues distances en Tesla Model Y 2026 100 % électrique.",
+   "description": "Chauffeur privé VTC à Montpellier, disponible 24h/24 : transferts gares et aéroports, déplacements professionnels, événements, mise à disposition et longues distances en Tesla Model Y 2026 100 % électrique.",
    "url": "https://slnchauffeurprive.com/",
    "telephone": "+33674760316",
    "image": "https://slnchauffeurprive.com/img/og-image.jpg",
@@ -324,7 +324,7 @@
   <div class="container hero-content">
     <p class="eyebrow">Private chauffeur · Montpellier & all of France</p>
     <h1 id="hero-title">Your private chauffeur,<br><em class="gold">punctual and discreet.</em></h1>
-    <p class="hero-lead">Airport, train stations, business meetings or special events: travel in comfort aboard a 100% electric Tesla. Request your quote in seconds.</p>
+    <p class="hero-lead">Airports, train stations, business meetings or special events: travel in comfort aboard a 100% electric Tesla. Request your quote in seconds.</p>
     <ul class="hero-proof" aria-label="Our commitments">
       <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Available 24/7</li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>100% electric</li>
@@ -338,7 +338,6 @@
       <div class="booking-tabs" role="tablist" aria-label="Trip type">
         <button role="tab" type="button" id="tab-simple" aria-selected="true" aria-controls="booking-tabpanel" data-mode="simple">One way</button>
         <button role="tab" type="button" id="tab-retour" aria-selected="false" aria-controls="booking-tabpanel" data-mode="retour" tabindex="-1">Return trip</button>
-        <button role="tab" type="button" id="tab-dispo" aria-selected="false" aria-controls="booking-tabpanel" data-mode="dispo" tabindex="-1">By the hour</button>
       </div>
 
       <div id="booking-tabpanel" role="tabpanel" aria-labelledby="tab-simple">
@@ -348,25 +347,20 @@
             <label for="from">Pick-up location</label>
             <div class="combo">
               <svg class="ic field-ic" aria-hidden="true"><use href="#i-pin"/></svg>
-              <input id="from" name="from" type="text" autocomplete="off" placeholder="Address, hotel, station, airport…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list" required>
+              <input id="from" name="from" type="text" autocomplete="off" placeholder="Address, hotel, stations, airports…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list" required>
               <ul class="combo-list" id="from-list" role="listbox" aria-label="Pick-up suggestions"></ul>
             </div>
           </div>
 
           <button type="button" class="swap" id="swap" aria-label="Swap pick-up and destination"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></button>
 
-          <div class="field field-addr" data-hide="dispo">
+          <div class="field field-addr">
             <label for="to">Destination</label>
             <div class="combo">
               <svg class="ic field-ic" aria-hidden="true"><use href="#i-flag"/></svg>
               <input id="to" name="to" type="text" autocomplete="off" placeholder="Address, city, hotel…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list" required>
               <ul class="combo-list" id="to-list" role="listbox" aria-label="Destination suggestions"></ul>
             </div>
-          </div>
-
-          <div class="field field-hours" data-show="dispo" hidden>
-            <label for="hours">Duration</label>
-            <select id="hours" name="hours"><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">Half day (4 h)</option><option value="6">6 hours</option><option value="8">Full day (8 h)</option></select>
           </div>
 
           <div class="field field-date"><label for="date">Date</label><input id="date" name="date" type="date" required></div>
@@ -377,7 +371,7 @@
 
           <div class="field field-pax"><label for="pax">Passengers</label><select id="pax" name="pax"><option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option></select></div>
 
-          <div class="field field-ref" data-hide="dispo"><label for="ref">Flight or train no. <span class="opt">(optional)</span></label><input id="ref" name="ref" type="text" autocomplete="off" maxlength="20" placeholder="AF1234, TGV 6xxx"></div>
+          <div class="field field-ref"><label for="ref">Flight or train no. <span class="opt">(optional)</span></label><input id="ref" name="ref" type="text" autocomplete="off" maxlength="20" placeholder="AF1234, TGV 6xxx"></div>
 
           <button type="submit" class="btn btn-gold b-submit" id="estimate-btn"><span>Request a quote</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
@@ -426,7 +420,7 @@
       <h2 id="about-title">Your private VTC chauffeur in Montpellier and across the region</h2>
       <p class="about-tag">Elegant service, a serene journey.</p>
       <p>Welcome to SLN Transport Privé. We accompany you on all your journeys, whether professional, personal or for an event, with particular attention to comfort, punctuality and quality of service.</p>
-      <p>Airport, train station, business appointment, private transfer or long-distance trip: we do everything to give you a pleasant, reliable journey tailored to your needs.</p>
+      <p>Airports, train stations, business appointment, private transfer or long-distance trip: we do everything to give you a pleasant, reliable journey tailored to your needs.</p>
     </header>
     <div class="values-grid">
       <div class="value reveal"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><h3>Punctuality</h3><p>Your chauffeur is there before you, not after.</p></div>
@@ -446,7 +440,7 @@
       <p>Whether you are catching a flight, welcoming a client or celebrating a big day, the service is the same: punctual, discreet and attentive.</p>
     </header>
     <div class="services-grid">
-      <article class="card service reveal"><svg class="card-ic" aria-hidden="true"><use href="#i-plane"/></svg><h3>Airport & stations</h3><p>Montpellier-Méditerranée, Saint-Roch, Sud de France, Nîmes, Marseille… On-time pick-up and help with your luggage.</p></article>
+      <article class="card service reveal"><svg class="card-ic" aria-hidden="true"><use href="#i-plane"/></svg><h3>Stations & airports</h3><p>Montpellier-Méditerranée, Saint-Roch, Sud de France, Nîmes, Marseille… On-time pick-up and help with your luggage.</p></article>
       <article class="card service reveal"><svg class="card-ic" aria-hidden="true"><use href="#i-briefcase"/></svg><h3>Business travel</h3><p>Business meetings, welcoming clients or partners, seminars. A reliable service and an invoice for every ride.</p></article>
       <article class="card service reveal"><svg class="card-ic" aria-hidden="true"><use href="#i-sparkle"/></svg><h3>Events</h3><p>Weddings, birthdays, ceremonies, festivals, concerts, sightseeing. Arrive relaxed, leave safely.</p></article>
       <article class="card service reveal"><svg class="card-ic" aria-hidden="true"><use href="#i-clock"/></svg><h3>Chauffeur by the hour</h3><p>A chauffeur at your disposal for a few hours or the whole day: back-to-back meetings, visits, evenings out.</p><p class="price-tag">On quotation</p></article>
@@ -472,7 +466,7 @@
     </div>
     <div class="split-cards reveal">
       <figure class="pro-media"><img src="../img/nuit.webp" alt="Black Tesla parked at night, tail lights on" width="1000" height="750" loading="lazy" decoding="async"></figure>
-      <div class="mini"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg><div><b>Guest meet & greet</b><span>Station, airport, hotel: your guest is met and accompanied.</span></div></div>
+      <div class="mini"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg><div><b>Guest meet & greet</b><span>Stations, airports, hotels: your guest is met and accompanied.</span></div></div>
       <div class="mini"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><div><b>Seminars & events</b><span>Shuttles between hotel, venue and station.</span></div></div>
       <div class="mini"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><div><b>Easy booking</b><span>By online form, phone, WhatsApp, text or email.</span></div></div>
     </div>
@@ -537,7 +531,7 @@
         <li><a class="js-tel" href="tel:+33674760316"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span><b>Call</b><span class="js-tel-label">+33 6 74 76 03 16</span></span></a></li>
         <li><a class="js-wa" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>WhatsApp</b>Quick reply</span></a></li>
         <li><a class="js-sms" href="sms:+33674760316"><svg class="ic" aria-hidden="true"><use href="#i-sms"/></svg><span><b>Text</b>Send a message</span></a></li>
-        <li><a class="js-mail" href="mailto:slntransportprive@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span><b>Email</b><span class="js-mail-label">slntransportprive@gmail.com</span></span></a></li>
+        <li><a class="js-toform" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span><b>Email</b><span class="js-mail-label">slntransportprive@gmail.com</span></span></a></li>
       </ul>
     </div>
 
@@ -586,7 +580,7 @@
   <div class="container footer-grid">
     <div class="foot-brand">
       <a href="../" class="brand"><span class="brand-mark">SLN</span><span class="brand-sub">Transport Privé</span></a>
-      <p>Private chauffeur in Montpellier, 24/7. Airport, train stations, business travel, events and long distance.</p>
+      <p>Private chauffeur in Montpellier, 24/7. Airports, train stations, business travel, events and long distance.</p>
     </div>
     <nav aria-label="Services">
       <p class="foot-title">Services</p>
@@ -596,7 +590,7 @@
       <p class="foot-title">Contact</p>
       <a class="js-tel" href="tel:+33674760316"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="js-tel-label">+33 6 74 76 03 16</span></a>
       <a class="js-wa" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
-      <a class="js-mail" href="mailto:slntransportprive@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="js-mail-label">slntransportprive@gmail.com</span></a>
+      <a class="js-toform" href="#contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span class="js-mail-label">slntransportprive@gmail.com</span></a>
       <p class="foot-place"><svg class="ic" aria-hidden="true"><use href="#i-mappin"/></svg>Montpellier · Hérault · France</p>
     </div>
     <div class="foot-pay">
@@ -616,9 +610,9 @@
 <aside class="side-contact" aria-label="Quick contact">
   <a class="js-tel" href="tel:+33674760316" aria-label="Call" data-tip="Call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
   <a class="js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" data-tip="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a>
-  <a class="js-mail" href="mailto:slntransportprive@gmail.com" aria-label="Send an email" data-tip="Send an email"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
+  <a class="js-toform" href="#contact" aria-label="Write to us" data-tip="Write to us"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></a>
 </aside>
 
-<script src="../js/main.js?v=f7d67b22" defer></script>
+<script src="../js/main.js?v=73b99a46" defer></script>
 </body>
 </html>
