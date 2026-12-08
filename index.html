@@ -31,7 +31,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=aa97085f">
+<link rel="stylesheet" href="css/style.css?v=f2e0e3b0">
 <link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 901px)">
 <script type="application/ld+json">
@@ -63,7 +63,7 @@
    "image": "https://slnchauffeurprive.com/img/og-image.jpg",
    "logo": "https://slnchauffeurprive.com/img/icon-512.png",
    "currenciesAccepted": "EUR",
-   "paymentAccepted": "Carte bancaire, Visa, Mastercard",
+   "paymentAccepted": "Carte bancaire, Visa, Mastercard, espèces, virement",
    "knowsLanguage": [
     "fr",
     "en",
@@ -225,7 +225,7 @@
      "name": "Comment se passe le paiement ?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Par carte bancaire directement à bord, en fin de course."
+      "text": "Par carte bancaire à bord, en espèces ou par virement. Les chèques ne sont pas acceptés."
      }
     },
     {
@@ -298,9 +298,9 @@
       <span class="brand-sub">Transport Privé</span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
-      <a href="#entreprise">Entreprise</a>
-      <a href="#services">Services</a>
-      <a href="#vehicule">Véhicule</a>
+      <a href="./entreprise/">Entreprise</a>
+      <a href="./services/">Services</a>
+      <a href="./vehicule/">Véhicule</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
@@ -514,7 +514,7 @@
     <div class="faq reveal">
       <details><summary>Comment demander un devis ?</summary><p>Indiquez votre trajet en haut de page, puis laissez vos coordonnées : le chauffeur vous envoie un devis personnalisé. Vous pouvez aussi appeler, écrire sur WhatsApp, envoyer un SMS ou un e-mail.</p></details>
       <details><summary>Comment est calculé le prix ?</summary><p>Chaque trajet fait l'objet d'un devis personnalisé, selon la distance, l'horaire et le service demandé. Le prix vous est confirmé avant la course.</p></details>
-      <details><summary>Comment se passe le paiement ?</summary><p>Par carte bancaire directement à bord, en fin de course.</p></details>
+      <details><summary>Comment se passe le paiement ?</summary><p>Par carte bancaire à bord, en espèces ou par virement. Les chèques ne sont pas acceptés.</p></details>
       <details><summary>Travaillez-vous avec les entreprises ?</summary><p>Oui, c'est une grande partie de notre activité : rendez-vous d'affaires, accueil de clients, séminaires. Une facture est remise pour chaque course.</p></details>
       <details><summary>Faites-vous les longs trajets ?</summary><p>Oui, partout en France, sur devis personnalisé.</p></details>
     </div>
@@ -594,10 +594,11 @@
       <p class="foot-place"><svg class="ic" aria-hidden="true"><use href="#i-mappin"/></svg>Montpellier · Hérault · France</p>
     </div>
     <div class="foot-pay">
-      <p class="foot-title">Paiements acceptés à bord</p>
-      <ul class="pay" aria-label="Paiements acceptés à bord">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span>CB</span></li><li class="pay-visa">Visa</li><li class="pay-mc"><i></i><i></i>Mastercard</li>
+      <p class="foot-title">Moyens de paiement</p>
+      <ul class="pay" aria-label="Moyens de paiement">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span>CB</span></li><li class="pay-visa">Visa</li><li class="pay-mc"><i></i><i></i>Mastercard</li><li>Espèces</li><li>Virement</li>
       </ul>
+      <p class="pay-note">Les chèques ne sont pas acceptés.</p>
     </div>
   </div>
   <div class="container foot-bottom">

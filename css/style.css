@@ -614,3 +614,11 @@ table.dist tr:last-child th, table.dist tr:last-child td { border-bottom: none; 
 .num-pop p { margin: 0; color: var(--muted); font-size: 0.875rem; }
 .num-pop strong { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: var(--gold-light); white-space: nowrap; }
 .num-close { position: absolute; top: 0.25rem; right: 0.25rem; width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 50%; color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+
+/* Pages du menu : entreprise, services, véhicule */
+.page-cat > .section { padding-top: calc(var(--header-h) + 4rem); min-height: 70vh; }
+.page-cat .section-head h1, .page-cat .split-text h1 { font-size: clamp(2.25rem, 4.6vw, 3.625rem); margin-bottom: var(--s-5); }
+.prose-head { max-width: 860px; }
+.prose-head .about-tag, .about-sign { font-family: var(--font-display); font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.25; color: var(--gold-light); }
+.about-sign { margin-top: var(--s-6); }
+.pay-note { margin: var(--s-3) 0 0; font-size: 0.8125rem; color: var(--muted); }
