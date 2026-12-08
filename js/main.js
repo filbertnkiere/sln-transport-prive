@@ -228,21 +228,37 @@ class AddressField {
     this.controller?.abort();
     this.controller = new AbortController();
     const { signal } = this.controller;
-    const get = (url) => fetch(url, { signal }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+    /* Chaque service a 4 s pour répondre : un service muet ne doit pas bloquer l'autre */
+    const get = (url) => new Promise((resolve) => {
+      const c = new AbortController();
+      const stop = () => c.abort();
+      const timer = setTimeout(stop, 4000);
+      signal.addEventListener("abort", stop);
+      fetch(url, { signal: c.signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        .then((json) => { clearTimeout(timer); resolve(json); });
+    });
     const lang = LANG === "en" ? "en" : "fr";
-    // Les deux services sont interrogés en parallèle ; si l'un échoue, l'autre suffit
-    const [ign, photon] = await Promise.allSettled([
-      get(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=5&autocomplete=1&lat=43.61&lon=3.88`),
-      get(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lat=43.61&lon=3.88&lang=${lang}`),
-    ]);
-    if (q !== this.lastQuery || signal.aborted) return;
+    let ign = null, photon = null, pending = 2;
+    // Les résultats s'affichent dès qu'un service répond, puis se complètent avec le second
+    const show = () => {
+      if (q !== this.lastQuery || signal.aborted) return;
+      const merged = this.merge(ign, photon, local, words);
+      this.render(merged, pending > 0);
+    };
+    const done = () => { pending -= 1; show(); };
+    get(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=5&autocomplete=1&lat=43.61&lon=3.88`)
+      .then((json) => { ign = json; done(); });
+    get(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lat=43.61&lon=3.88&lang=${lang}`)
+      .then((json) => { photon = json; done(); });
+  }
 
-    const addresses = (ign.value?.features || []).map((f) => ({
+  merge(ign, photon, local, words) {
+    const addresses = (ign?.features || []).map((f) => ({
       label: f.properties.name && f.properties.type !== "municipality" ? f.properties.name : f.properties.label,
       sub: f.properties.type === "municipality" ? f.properties.context : `${f.properties.postcode || ""} ${f.properties.city || ""}`.trim(),
       full: f.properties.label, icon: "i-pin",
     }));
-    const places = (photon.value?.features || [])
+    const places = (photon?.features || [])
       .filter((f) => f.properties.countrycode === "FR" && f.properties.name)
       .map((f) => {
         const p = f.properties;
@@ -252,10 +268,7 @@ class AddressField {
         const sub = [street, city].filter(Boolean).join(", ");
         return { label: p.name, sub, full: [p.name, sub].filter(Boolean).join(", "), icon: POI_ICON[p.osm_key] || "i-pin", poi };
       });
-    if (ign.status === "rejected" && photon.status === "rejected") {
-      if (!signal.aborted) this.render(local);
-      return;
-    }
+    if (!ign && !photon) return local;
     const pois = places.filter((p) => p.poi);
     const otherPlaces = places.filter((p) => !p.poi);
     // Lieux clés en tête seulement si on cherche explicitement une gare / un aéroport
@@ -264,7 +277,7 @@ class AddressField {
     const merged = explicit ? [...local, ...pois, ...addresses, ...otherPlaces]
       : [...pois.slice(0, 3), ...addresses.slice(0, 3), ...local, ...pois.slice(3), ...addresses.slice(3), ...otherPlaces];
     const seen = new Set();
-    this.render(merged.filter((it) => { const k = norm(it.full || it.label); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8));
+    return merged.filter((it) => { const k = norm(it.full || it.label); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
   }
 
   render(items, loading = false) {
@@ -284,6 +297,9 @@ class AddressField {
 
   open() { this.list.classList.add("is-open"); this.input.setAttribute("aria-expanded", "true"); }
   close() {
+    // Liste fermée : une réponse tardive ne doit pas la rouvrir
+    this.lastQuery = null;
+    this.controller?.abort();
     this.list.classList.remove("is-open");
     this.input.setAttribute("aria-expanded", "false");
     this.input.removeAttribute("aria-activedescendant");

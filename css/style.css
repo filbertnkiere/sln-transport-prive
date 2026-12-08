@@ -490,7 +490,7 @@ button { cursor: pointer; }
 
   .hero { padding-top: calc(var(--header-h) + 3.5rem); }
   .hero-proof { margin-bottom: var(--s-7); }
-  .split, .split-car, .faq-wrap, .contact { grid-template-columns: 1fr; gap: var(--s-7); }
+  .split, .split-car, .faq-wrap, .contact { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
   .faq-media { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--s-6); }
   .section { padding: var(--s-9) 0; }
@@ -526,6 +526,18 @@ button { cursor: pointer; }
   .f-row { grid-template-columns: 1fr; }
   .contact-form { padding: var(--s-5) var(--s-4); }
   .lang a { width: 2.5rem; }
+  .split-text .btn { white-space: normal; text-align: center; max-width: 100%; padding-block: var(--s-2); }
+}
+
+/* Très petits téléphones (320 px) */
+@media (max-width: 22.5em) {
+  .header-inner { gap: var(--s-3); }
+  .header-actions { gap: var(--s-2); }
+  .lang a { width: 2.25rem; }
+  .brand-sub { letter-spacing: .18em; }
+  .specs { grid-template-columns: minmax(0, 1fr); }
+  .car-gallery { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split-text h1, .split-text h2, .page-cat .split-text h1 { font-size: 1.875rem; overflow-wrap: break-word; }
 }
 
 @media (prefers-reduced-motion: reduce) {
